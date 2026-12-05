@@ -33,7 +33,7 @@ WEIGHT_DECAY = 1e-4
 NUM_WORKERS = 4
 CROP = 224
 NORMALIZE = transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
-BACKBONE_PREFIX = {"resnet": "layer", "efficientnet": "features."}
+BACKBONE_PREFIX = {"resnet": "layer", "efficientnet": "features.", "convnext": "layer"}
 
 
 class PatchDataset(Dataset):
@@ -56,6 +56,10 @@ def build_model(name):
         from ResNet import ResNetWithAttnPool
         model = ResNetWithAttnPool()
         model.fc = nn.Linear(2048, 3)
+    elif name == "convnext":
+        from ConvNeXt import ConvNeXtWithAttnPool
+        model = ConvNeXtWithAttnPool()
+        model.fc = nn.Linear(768, 3)
     else:
         from EfficientNet import create_efficientnet
         model = create_efficientnet()
@@ -97,7 +101,7 @@ def lesion_f1(y, logits):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--model", required=True, choices=["resnet", "efficientnet"])
+    parser.add_argument("--model", required=True, choices=["resnet", "efficientnet", "convnext"])
     parser.add_argument("--image-hw", type=int, nargs=2, required=True, metavar=("H", "W"))
     args = parser.parse_args()
     H, W = args.image_hw

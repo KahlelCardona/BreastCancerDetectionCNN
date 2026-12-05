@@ -242,6 +242,9 @@ class ResNetWithAttnPool(nn.Module):
 
 
 def build_model():
+    if CFG.MODEL_NAME == "convnext_tiny":
+        from ConvNeXt import ConvNeXtWithAttnPool   # imported here: ConvNeXt.py imports this module
+        return ConvNeXtWithAttnPool().to(CFG.DEVICE)
     return ResNetWithAttnPool().to(CFG.DEVICE)
 
 
@@ -635,7 +638,13 @@ if __name__ == "__main__":
         help="Start each fold from DIR/fold<k>_backbone.pth (PatchPretrain.py); "
              "adds '_patchinit' to the output names."
     )
+    parser.add_argument(
+        "--arch", choices=["resnet50", "convnext_tiny"], default="resnet50",
+        help="Network to train (default: resnet50). convnext_tiny writes 'convnext' "
+             "in place of 'resnet' in the output names."
+    )
     args = parser.parse_args()
+    CFG.MODEL_NAME = args.arch
     CFG.IMAGE_HW = tuple(args.image_hw)
     CFG.BATCH_SIZE = args.batch_size
     CFG.ACCUM_STEPS = args.accum_steps
@@ -647,5 +656,6 @@ if __name__ == "__main__":
     marker = "grouped" if CFG.IMAGE_HW == (224, 224) else f"grouped_{args.image_hw[0]}x{args.image_hw[1]}"
     if args.patch_init:
         marker += "_patchinit"
-    CFG.CHECKPOINT_DIR = Path(f"checkpoints_resnet_sam_{marker}_5fold")
-    main(log_name=f"resnet_sam_{marker}_5fold", patch_init_dir=args.patch_init)
+    prefix = "convnext" if args.arch == "convnext_tiny" else "resnet"
+    CFG.CHECKPOINT_DIR = Path(f"checkpoints_{prefix}_sam_{marker}_5fold")
+    main(log_name=f"{prefix}_sam_{marker}_5fold", patch_init_dir=args.patch_init)

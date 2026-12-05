@@ -1,0 +1,325 @@
+Config: image_hw=(1536, 864) micro_batch=8 accum_steps=1 effective_batch=8 amp=True workers=4
+Found 10237 total JPG files
+Loaded 2864 labelled samples from ['mass_train', 'calc_train'] (2864 full images + 0 cropped patches)
+  - Benign: 1683
+  - Malignant: 1181
+
+==================================================
+  Fold 1 / 5
+==================================================
+  [Fold 1] Loaded patch-pretrained backbone (180 tensors)
+  Epoch  1 | Train Loss 0.5008 | Val Loss 0.6160 Acc 0.6510 Prec 0.5559 Rec 0.7585 F1 0.6416
+  Epoch  2 | Train Loss 0.4606 | Val Loss 0.5801 Acc 0.6841 Prec 0.5766 Rec 0.8771 F1 0.6958
+  Epoch  3 | Train Loss 0.4572 | Val Loss 0.5281 Acc 0.7312 Prec 0.6737 Rec 0.6737 F1 0.6737
+  Epoch  4 | Train Loss 0.4340 | Val Loss 0.5061 Acc 0.7312 Prec 0.7113 Rec 0.5847 F1 0.6419
+  [Fold 1] Epoch 5: Unfreezing ['layer4']
+  [Warmup] Freshly-unfrozen LR = 2.00e-05 (step 1/2)
+  Epoch  5 | Train Loss 0.4228 | Val Loss 0.4948 Acc 0.7469 Prec 0.7758 Rec 0.5424 F1 0.6384
+  [Warmup] Freshly-unfrozen LR = 4.00e-05 (step 2/2)
+  Epoch  6 | Train Loss 0.4088 | Val Loss 0.4883 Acc 0.7679 Prec 0.7068 Rec 0.7458 F1 0.7258
+  Epoch  7 | Train Loss 0.3808 | Val Loss 0.4576 Acc 0.7749 Prec 0.7801 Rec 0.6314 F1 0.6979
+  Epoch  8 | Train Loss 0.3740 | Val Loss 0.4609 Acc 0.7818 Prec 0.7656 Rec 0.6780 F1 0.7191
+  --> saved best model
+  Epoch  9 | Train Loss 0.3577 | Val Loss 0.4553 Acc 0.7749 Prec 0.7688 Rec 0.6483 F1 0.7034
+  --> saved best model
+  [Fold 1] Epoch 10: Unfreezing ['layer3']
+  [Warmup] Freshly-unfrozen LR = 2.00e-05 (step 1/2)
+  Epoch 10 | Train Loss 0.3753 | Val Loss 0.5093 Acc 0.7731 Prec 0.6755 Rec 0.8644 F1 0.7584
+  [Warmup] Freshly-unfrozen LR = 4.00e-05 (step 2/2)
+  Epoch 11 | Train Loss 0.3772 | Val Loss 0.4828 Acc 0.7993 Prec 0.7490 Rec 0.7712 F1 0.7599
+  Epoch 12 | Train Loss 0.3584 | Val Loss 0.4868 Acc 0.7539 Prec 0.6518 Rec 0.8644 F1 0.7432
+  Epoch 13 | Train Loss 0.3524 | Val Loss 0.4411 Acc 0.7853 Prec 0.7384 Rec 0.7415 F1 0.7400
+  --> saved best model
+  Epoch 14 | Train Loss 0.3391 | Val Loss 0.4491 Acc 0.7784 Prec 0.7261 Rec 0.7415 F1 0.7338
+  Epoch 15 | Train Loss 0.3326 | Val Loss 0.4514 Acc 0.7853 Prec 0.7181 Rec 0.7881 F1 0.7515
+  Epoch 16 | Train Loss 0.3128 | Val Loss 0.4432 Acc 0.8045 Prec 0.7348 Rec 0.8220 F1 0.7760
+  Epoch 17 | Train Loss 0.3194 | Val Loss 0.4403 Acc 0.8063 Prec 0.7593 Rec 0.7754 F1 0.7673
+  --> saved best model
+  Epoch 18 | Train Loss 0.3033 | Val Loss 0.4431 Acc 0.7941 Prec 0.7360 Rec 0.7797 F1 0.7572
+  Epoch 19 | Train Loss 0.2933 | Val Loss 0.4503 Acc 0.7906 Prec 0.7086 Rec 0.8347 F1 0.7665
+  Epoch 20 | Train Loss 0.2872 | Val Loss 0.4175 Acc 0.8168 Prec 0.7911 Rec 0.7542 F1 0.7722
+  --> saved best model
+  Epoch 21 | Train Loss 0.2836 | Val Loss 0.4314 Acc 0.8045 Prec 0.7422 Rec 0.8051 F1 0.7724
+  Epoch 22 | Train Loss 0.2846 | Val Loss 0.4156 Acc 0.8063 Prec 0.7660 Rec 0.7627 F1 0.7643
+  --> saved best model
+  Epoch 23 | Train Loss 0.2782 | Val Loss 0.4486 Acc 0.8115 Prec 0.7207 Rec 0.8856 F1 0.7947
+  Epoch 24 | Train Loss 0.2685 | Val Loss 0.4196 Acc 0.8080 Prec 0.7386 Rec 0.8263 F1 0.7800
+  Epoch 25 | Train Loss 0.2873 | Val Loss 0.4820 Acc 0.7714 Prec 0.6656 Rec 0.8941 F1 0.7631
+  Epoch 26 | Train Loss 0.2907 | Val Loss 0.4379 Acc 0.8115 Prec 0.7302 Rec 0.8602 F1 0.7899
+  Epoch 27 | Train Loss 0.2739 | Val Loss 0.4330 Acc 0.7976 Prec 0.7542 Rec 0.7542 F1 0.7542
+  Epoch 28 | Train Loss 0.2586 | Val Loss 0.4442 Acc 0.8080 Prec 0.7283 Rec 0.8517 F1 0.7852
+  Epoch 29 | Train Loss 0.2671 | Val Loss 0.4157 Acc 0.8237 Prec 0.7668 Rec 0.8220 F1 0.7935
+  Epoch 30 | Train Loss 0.2601 | Val Loss 0.4226 Acc 0.7941 Prec 0.7611 Rec 0.7288 F1 0.7446
+  Epoch 31 | Train Loss 0.2455 | Val Loss 0.3960 Acc 0.8098 Prec 0.7981 Rec 0.7203 F1 0.7572
+  --> saved best model
+  Epoch 32 | Train Loss 0.2303 | Val Loss 0.4008 Acc 0.8202 Prec 0.7588 Rec 0.8263 F1 0.7911
+  Epoch 33 | Train Loss 0.2279 | Val Loss 0.4101 Acc 0.8185 Prec 0.7519 Rec 0.8347 F1 0.7912
+  Epoch 34 | Train Loss 0.2308 | Val Loss 0.3925 Acc 0.8168 Prec 0.8259 Rec 0.7034 F1 0.7597
+  --> saved best model
+  Epoch 35 | Train Loss 0.2220 | Val Loss 0.4037 Acc 0.8168 Prec 0.8359 Rec 0.6907 F1 0.7564
+  Epoch 36 | Train Loss 0.2195 | Val Loss 0.4015 Acc 0.8272 Prec 0.7940 Rec 0.7839 F1 0.7889
+  Epoch 37 | Train Loss 0.2127 | Val Loss 0.4030 Acc 0.8185 Prec 0.7661 Rec 0.8051 F1 0.7851
+  Epoch 38 | Train Loss 0.2079 | Val Loss 0.3998 Acc 0.8150 Prec 0.7686 Rec 0.7881 F1 0.7782
+  Epoch 39 | Train Loss 0.2046 | Val Loss 0.3919 Acc 0.8133 Prec 0.7892 Rec 0.7458 F1 0.7669
+  --> saved best model
+  Epoch 40 | Train Loss 0.2220 | Val Loss 0.3987 Acc 0.8255 Prec 0.7698 Rec 0.8220 F1 0.7951
+  Epoch 41 | Train Loss 0.2279 | Val Loss 0.4253 Acc 0.8220 Prec 0.7463 Rec 0.8602 F1 0.7992
+  Epoch 42 | Train Loss 0.2027 | Val Loss 0.4274 Acc 0.8185 Prec 0.7538 Rec 0.8305 F1 0.7903
+  Epoch 43 | Train Loss 0.2161 | Val Loss 0.4167 Acc 0.8028 Prec 0.7552 Rec 0.7712 F1 0.7631
+  Epoch 44 | Train Loss 0.2053 | Val Loss 0.3992 Acc 0.8237 Prec 0.7689 Rec 0.8178 F1 0.7926
+  Epoch 45 | Train Loss 0.2042 | Val Loss 0.3997 Acc 0.8185 Prec 0.7598 Rec 0.8178 F1 0.7878
+  Epoch 46 | Train Loss 0.1945 | Val Loss 0.4058 Acc 0.8272 Prec 0.7751 Rec 0.8178 F1 0.7959
+  Epoch 47 | Train Loss 0.1974 | Val Loss 0.4073 Acc 0.8168 Prec 0.7631 Rec 0.8051 F1 0.7835
+  Epoch 48 | Train Loss 0.1855 | Val Loss 0.4048 Acc 0.8150 Prec 0.7778 Rec 0.7712 F1 0.7745
+  Epoch 49 | Train Loss 0.1882 | Val Loss 0.4173 Acc 0.8150 Prec 0.7982 Rec 0.7373 F1 0.7665
+  Epoch 50 | Train Loss 0.1798 | Val Loss 0.4026 Acc 0.8115 Prec 0.7883 Rec 0.7415 F1 0.7642
+  Epoch 51 | Train Loss 0.1827 | Val Loss 0.4849 Acc 0.8063 Prec 0.7148 Rec 0.8814 F1 0.7894
+  Early stop at epoch 51 (best F1 0.7669 at epoch 39)
+  Fold 1 best-val F1  (no TTA): 0.7669
+  Fold 1 best-val F1 (with TTA): 0.7746
+  Fold 1 best threshold: 0.23 (val F1 0.8079 vs default-0.5 F1 0.7746)
+
+
+==================================================
+  Fold 2 / 5
+==================================================
+  [Fold 2] Loaded patch-pretrained backbone (180 tensors)
+  Epoch  1 | Train Loss 0.5311 | Val Loss 0.5939 Acc 0.7143 Prec 0.6263 Rec 0.7637 F1 0.6882
+  Epoch  2 | Train Loss 0.4965 | Val Loss 0.5682 Acc 0.7038 Prec 0.6530 Rec 0.6034 F1 0.6272
+  Epoch  3 | Train Loss 0.4721 | Val Loss 0.5310 Acc 0.7526 Prec 0.7169 Rec 0.6624 F1 0.6886
+  Epoch  4 | Train Loss 0.4698 | Val Loss 0.5119 Acc 0.7195 Prec 0.6900 Rec 0.5823 F1 0.6316
+  [Fold 2] Epoch 5: Unfreezing ['layer4']
+  [Warmup] Freshly-unfrozen LR = 2.00e-05 (step 1/2)
+  Epoch  5 | Train Loss 0.4586 | Val Loss 0.4979 Acc 0.7596 Prec 0.6972 Rec 0.7384 F1 0.7172
+  [Warmup] Freshly-unfrozen LR = 4.00e-05 (step 2/2)
+  Epoch  6 | Train Loss 0.4473 | Val Loss 0.4378 Acc 0.7875 Prec 0.7309 Rec 0.7679 F1 0.7490
+  Epoch  7 | Train Loss 0.4245 | Val Loss 0.4362 Acc 0.7997 Prec 0.7877 Rec 0.7046 F1 0.7439
+  Epoch  8 | Train Loss 0.3958 | Val Loss 0.4538 Acc 0.8014 Prec 0.7236 Rec 0.8397 F1 0.7773
+  --> saved best model
+  Epoch  9 | Train Loss 0.3944 | Val Loss 0.4266 Acc 0.7962 Prec 0.7857 Rec 0.6962 F1 0.7383
+  --> saved best model
+  [Fold 2] Epoch 10: Unfreezing ['layer3']
+  [Warmup] Freshly-unfrozen LR = 2.00e-05 (step 1/2)
+  Epoch 10 | Train Loss 0.3907 | Val Loss 0.4836 Acc 0.7892 Prec 0.7148 Rec 0.8143 F1 0.7613
+  [Warmup] Freshly-unfrozen LR = 4.00e-05 (step 2/2)
+  Epoch 11 | Train Loss 0.3883 | Val Loss 0.4963 Acc 0.7613 Prec 0.6515 Rec 0.9072 F1 0.7584
+  Epoch 12 | Train Loss 0.3853 | Val Loss 0.5058 Acc 0.7300 Prec 0.6102 Rec 0.9578 F1 0.7455
+  Epoch 13 | Train Loss 0.3670 | Val Loss 0.4649 Acc 0.7770 Prec 0.6775 Rec 0.8776 F1 0.7647
+  Epoch 14 | Train Loss 0.3661 | Val Loss 0.4334 Acc 0.8014 Prec 0.7321 Rec 0.8186 F1 0.7729
+  Epoch 15 | Train Loss 0.3441 | Val Loss 0.4213 Acc 0.8049 Prec 0.7306 Rec 0.8354 F1 0.7795
+  --> saved best model
+  Epoch 16 | Train Loss 0.3322 | Val Loss 0.4453 Acc 0.8084 Prec 0.7343 Rec 0.8397 F1 0.7835
+  Epoch 17 | Train Loss 0.3207 | Val Loss 0.4331 Acc 0.7962 Prec 0.7113 Rec 0.8523 F1 0.7754
+  Epoch 18 | Train Loss 0.3328 | Val Loss 0.4453 Acc 0.8188 Prec 0.7854 Rec 0.7722 F1 0.7787
+  Epoch 19 | Train Loss 0.3083 | Val Loss 0.4369 Acc 0.7857 Prec 0.7021 Rec 0.8354 F1 0.7630
+  Epoch 20 | Train Loss 0.3072 | Val Loss 0.4295 Acc 0.8153 Prec 0.7510 Rec 0.8270 F1 0.7871
+  Epoch 21 | Train Loss 0.3120 | Val Loss 0.4088 Acc 0.8118 Prec 0.8177 Rec 0.7004 F1 0.7545
+  --> saved best model
+  Epoch 22 | Train Loss 0.2948 | Val Loss 0.4340 Acc 0.8118 Prec 0.7745 Rec 0.7679 F1 0.7712
+  Epoch 23 | Train Loss 0.3012 | Val Loss 0.4415 Acc 0.8014 Prec 0.7128 Rec 0.8692 F1 0.7833
+  Epoch 24 | Train Loss 0.2939 | Val Loss 0.4090 Acc 0.8223 Prec 0.8140 Rec 0.7384 F1 0.7743
+  Epoch 25 | Train Loss 0.3063 | Val Loss 0.4238 Acc 0.8101 Prec 0.8107 Rec 0.7046 F1 0.7540
+  Epoch 26 | Train Loss 0.3025 | Val Loss 0.4472 Acc 0.8066 Prec 0.7442 Rec 0.8101 F1 0.7758
+  Epoch 27 | Train Loss 0.2984 | Val Loss 0.4333 Acc 0.7840 Prec 0.6955 Rec 0.8481 F1 0.7643
+  Epoch 28 | Train Loss 0.2872 | Val Loss 0.4459 Acc 0.7735 Prec 0.6698 Rec 0.8903 F1 0.7645
+  Epoch 29 | Train Loss 0.2878 | Val Loss 0.4388 Acc 0.8118 Prec 0.7722 Rec 0.7722 F1 0.7722
+  Epoch 30 | Train Loss 0.2890 | Val Loss 0.5116 Acc 0.7108 Prec 0.5932 Rec 0.9536 F1 0.7314
+  Epoch 31 | Train Loss 0.2639 | Val Loss 0.4192 Acc 0.8153 Prec 0.7652 Rec 0.7975 F1 0.7810
+  Epoch 32 | Train Loss 0.2717 | Val Loss 0.4365 Acc 0.8136 Prec 0.7664 Rec 0.7890 F1 0.7775
+  Epoch 33 | Train Loss 0.2634 | Val Loss 0.4148 Acc 0.8084 Prec 0.7510 Rec 0.8017 F1 0.7755
+  Early stop at epoch 33 (best F1 0.7545 at epoch 21)
+  Fold 2 best-val F1  (no TTA): 0.7545
+  Fold 2 best-val F1 (with TTA): 0.7640
+  Fold 2 best threshold: 0.47 (val F1 0.7877 vs default-0.5 F1 0.7640)
+
+
+==================================================
+  Fold 3 / 5
+==================================================
+  [Fold 3] Loaded patch-pretrained backbone (180 tensors)
+  Epoch  1 | Train Loss 0.5072 | Val Loss 0.5945 Acc 0.6841 Prec 0.5851 Rec 0.8008 F1 0.6762
+  Epoch  2 | Train Loss 0.4788 | Val Loss 0.5295 Acc 0.7400 Prec 0.6986 Rec 0.6483 F1 0.6725
+  Epoch  3 | Train Loss 0.4563 | Val Loss 0.5788 Acc 0.6771 Prec 0.5699 Rec 0.8814 F1 0.6922
+  Epoch  4 | Train Loss 0.4424 | Val Loss 0.4968 Acc 0.7574 Prec 0.7366 Rec 0.6398 F1 0.6848
+  [Fold 3] Epoch 5: Unfreezing ['layer4']
+  [Warmup] Freshly-unfrozen LR = 2.00e-05 (step 1/2)
+  Epoch  5 | Train Loss 0.4447 | Val Loss 0.5083 Acc 0.7574 Prec 0.6777 Rec 0.7839 F1 0.7269
+  [Warmup] Freshly-unfrozen LR = 4.00e-05 (step 2/2)
+  Epoch  6 | Train Loss 0.4125 | Val Loss 0.4961 Acc 0.7609 Prec 0.6623 Rec 0.8559 F1 0.7468
+  Epoch  7 | Train Loss 0.3900 | Val Loss 0.5563 Acc 0.6841 Prec 0.5707 Rec 0.9407 F1 0.7104
+  Epoch  8 | Train Loss 0.3944 | Val Loss 0.4714 Acc 0.7906 Prec 0.7117 Rec 0.8263 F1 0.7647
+  --> saved best model
+  Epoch  9 | Train Loss 0.3835 | Val Loss 0.4734 Acc 0.7853 Prec 0.6996 Rec 0.8390 F1 0.7630
+  [Fold 3] Epoch 10: Unfreezing ['layer3']
+  [Warmup] Freshly-unfrozen LR = 2.00e-05 (step 1/2)
+  Epoch 10 | Train Loss 0.3741 | Val Loss 0.4661 Acc 0.8115 Prec 0.7712 Rec 0.7712 F1 0.7712
+  --> saved best model
+  [Warmup] Freshly-unfrozen LR = 4.00e-05 (step 2/2)
+  Epoch 11 | Train Loss 0.3757 | Val Loss 0.4238 Acc 0.7976 Prec 0.7222 Rec 0.8263 F1 0.7708
+  --> saved best model
+  Epoch 12 | Train Loss 0.3745 | Val Loss 0.4361 Acc 0.7923 Prec 0.7010 Rec 0.8644 F1 0.7742
+  Epoch 13 | Train Loss 0.3550 | Val Loss 0.4621 Acc 0.7749 Prec 0.6667 Rec 0.9068 F1 0.7684
+  Epoch 14 | Train Loss 0.3335 | Val Loss 0.4361 Acc 0.8168 Prec 0.7453 Rec 0.8432 F1 0.7913
+  Epoch 15 | Train Loss 0.3353 | Val Loss 0.4331 Acc 0.7993 Prec 0.6933 Rec 0.9195 F1 0.7905
+  Epoch 16 | Train Loss 0.3210 | Val Loss 0.3834 Acc 0.8429 Prec 0.8259 Rec 0.7839 F1 0.8043
+  --> saved best model
+  Epoch 17 | Train Loss 0.3138 | Val Loss 0.3812 Acc 0.8429 Prec 0.7765 Rec 0.8686 F1 0.8200
+  --> saved best model
+  Epoch 18 | Train Loss 0.3036 | Val Loss 0.4105 Acc 0.8237 Prec 0.7368 Rec 0.8898 F1 0.8061
+  Epoch 19 | Train Loss 0.2880 | Val Loss 0.3641 Acc 0.8482 Prec 0.8531 Rec 0.7627 F1 0.8054
+  --> saved best model
+  Epoch 20 | Train Loss 0.2946 | Val Loss 0.3607 Acc 0.8517 Prec 0.8683 Rec 0.7542 F1 0.8073
+  --> saved best model
+  Epoch 21 | Train Loss 0.2869 | Val Loss 0.3813 Acc 0.8656 Prec 0.8326 Rec 0.8432 F1 0.8379
+  Epoch 22 | Train Loss 0.2832 | Val Loss 0.3722 Acc 0.8412 Prec 0.7799 Rec 0.8559 F1 0.8162
+  Epoch 23 | Train Loss 0.2811 | Val Loss 0.3785 Acc 0.8394 Prec 0.7748 Rec 0.8602 F1 0.8153
+  Epoch 24 | Train Loss 0.2925 | Val Loss 0.3862 Acc 0.8447 Prec 0.7838 Rec 0.8602 F1 0.8202
+  Epoch 25 | Train Loss 0.2972 | Val Loss 0.3862 Acc 0.8517 Prec 0.8240 Rec 0.8136 F1 0.8188
+  Epoch 26 | Train Loss 0.3016 | Val Loss 0.3769 Acc 0.8307 Prec 0.7683 Rec 0.8432 F1 0.8040
+  Epoch 27 | Train Loss 0.2788 | Val Loss 0.4059 Acc 0.8150 Prec 0.7211 Rec 0.8983 F1 0.8000
+  Epoch 28 | Train Loss 0.2807 | Val Loss 0.4115 Acc 0.8307 Prec 0.7473 Rec 0.8898 F1 0.8124
+  Epoch 29 | Train Loss 0.2710 | Val Loss 0.3853 Acc 0.8290 Prec 0.7614 Rec 0.8517 F1 0.8040
+  Epoch 30 | Train Loss 0.2584 | Val Loss 0.3703 Acc 0.8464 Prec 0.8109 Rec 0.8178 F1 0.8143
+  Epoch 31 | Train Loss 0.2554 | Val Loss 0.3539 Acc 0.8290 Prec 0.8317 Rec 0.7331 F1 0.7793
+  --> saved best model
+  Epoch 32 | Train Loss 0.2453 | Val Loss 0.3569 Acc 0.8534 Prec 0.8115 Rec 0.8390 F1 0.8250
+  Epoch 33 | Train Loss 0.2307 | Val Loss 0.3461 Acc 0.8429 Prec 0.8288 Rec 0.7797 F1 0.8035
+  --> saved best model
+  Epoch 34 | Train Loss 0.2255 | Val Loss 0.3704 Acc 0.8429 Prec 0.7829 Rec 0.8559 F1 0.8178
+  Epoch 35 | Train Loss 0.2255 | Val Loss 0.3774 Acc 0.8360 Prec 0.7572 Rec 0.8856 F1 0.8164
+  Epoch 36 | Train Loss 0.2304 | Val Loss 0.3805 Acc 0.8377 Prec 0.7678 Rec 0.8686 F1 0.8151
+  Epoch 37 | Train Loss 0.2188 | Val Loss 0.3585 Acc 0.8360 Prec 0.7934 Rec 0.8136 F1 0.8033
+  Epoch 38 | Train Loss 0.2084 | Val Loss 0.3961 Acc 0.8255 Prec 0.7464 Rec 0.8729 F1 0.8047
+  Epoch 39 | Train Loss 0.2105 | Val Loss 0.3636 Acc 0.8394 Prec 0.7927 Rec 0.8263 F1 0.8091
+  Epoch 40 | Train Loss 0.2247 | Val Loss 0.3701 Acc 0.8429 Prec 0.8017 Rec 0.8220 F1 0.8117
+  Epoch 41 | Train Loss 0.2339 | Val Loss 0.3874 Acc 0.8377 Prec 0.7804 Rec 0.8432 F1 0.8106
+  Epoch 42 | Train Loss 0.2159 | Val Loss 0.3786 Acc 0.8307 Prec 0.7584 Rec 0.8644 F1 0.8079
+  Epoch 43 | Train Loss 0.2255 | Val Loss 0.3785 Acc 0.8115 Prec 0.7520 Rec 0.8093 F1 0.7796
+  Epoch 44 | Train Loss 0.2118 | Val Loss 0.3548 Acc 0.8447 Prec 0.7952 Rec 0.8390 F1 0.8165
+  Epoch 45 | Train Loss 0.2064 | Val Loss 0.3551 Acc 0.8517 Prec 0.8386 Rec 0.7924 F1 0.8148
+  Early stop at epoch 45 (best F1 0.8035 at epoch 33)
+  Fold 3 best-val F1  (no TTA): 0.8035
+  Fold 3 best-val F1 (with TTA): 0.8140
+  Fold 3 best threshold: 0.29 (val F1 0.8258 vs default-0.5 F1 0.8140)
+
+
+==================================================
+  Fold 4 / 5
+==================================================
+  [Fold 4] Loaded patch-pretrained backbone (180 tensors)
+  Epoch  1 | Train Loss 0.5118 | Val Loss 0.6055 Acc 0.6673 Prec 0.6433 Rec 0.4298 F1 0.5153
+  Epoch  2 | Train Loss 0.4524 | Val Loss 0.5946 Acc 0.6778 Prec 0.6947 Rec 0.3872 F1 0.4973
+  Epoch  3 | Train Loss 0.4335 | Val Loss 0.5776 Acc 0.6970 Prec 0.6802 Rec 0.4979 F1 0.5749
+  Epoch  4 | Train Loss 0.4348 | Val Loss 0.5799 Acc 0.6970 Prec 0.7385 Rec 0.4085 F1 0.5260
+  [Fold 4] Epoch 5: Unfreezing ['layer4']
+  [Warmup] Freshly-unfrozen LR = 2.00e-05 (step 1/2)
+  Epoch  5 | Train Loss 0.4270 | Val Loss 0.5590 Acc 0.7233 Prec 0.7225 Rec 0.5319 F1 0.6127
+  [Warmup] Freshly-unfrozen LR = 4.00e-05 (step 2/2)
+  Epoch  6 | Train Loss 0.3963 | Val Loss 0.5177 Acc 0.7356 Prec 0.7059 Rec 0.6128 F1 0.6560
+  Epoch  7 | Train Loss 0.3873 | Val Loss 0.5565 Acc 0.7320 Prec 0.6934 Rec 0.6255 F1 0.6577
+  Epoch  8 | Train Loss 0.3743 | Val Loss 0.5144 Acc 0.7285 Prec 0.7105 Rec 0.5745 F1 0.6353
+  --> saved best model
+  Epoch  9 | Train Loss 0.3541 | Val Loss 0.5356 Acc 0.7338 Prec 0.6948 Rec 0.6298 F1 0.6607
+  [Fold 4] Epoch 10: Unfreezing ['layer3']
+  [Warmup] Freshly-unfrozen LR = 2.00e-05 (step 1/2)
+  Epoch 10 | Train Loss 0.3677 | Val Loss 0.5413 Acc 0.7373 Prec 0.7931 Rec 0.4894 F1 0.6053
+  [Warmup] Freshly-unfrozen LR = 4.00e-05 (step 2/2)
+  Epoch 11 | Train Loss 0.3652 | Val Loss 0.5375 Acc 0.7093 Prec 0.6683 Rec 0.5830 F1 0.6227
+  Epoch 12 | Train Loss 0.3679 | Val Loss 0.5142 Acc 0.7320 Prec 0.6898 Rec 0.6340 F1 0.6608
+  --> saved best model
+  Epoch 13 | Train Loss 0.3579 | Val Loss 0.4977 Acc 0.7461 Prec 0.7344 Rec 0.6000 F1 0.6604
+  --> saved best model
+  Epoch 14 | Train Loss 0.3304 | Val Loss 0.5233 Acc 0.7250 Prec 0.6711 Rec 0.6511 F1 0.6609
+  Epoch 15 | Train Loss 0.3181 | Val Loss 0.5362 Acc 0.7110 Prec 0.6232 Rec 0.7532 F1 0.6821
+  Epoch 16 | Train Loss 0.3153 | Val Loss 0.5112 Acc 0.7513 Prec 0.7291 Rec 0.6298 F1 0.6758
+  Epoch 17 | Train Loss 0.3063 | Val Loss 0.5308 Acc 0.7128 Prec 0.6360 Rec 0.7064 F1 0.6694
+  Epoch 18 | Train Loss 0.3009 | Val Loss 0.5464 Acc 0.7128 Prec 0.6195 Rec 0.7830 F1 0.6917
+  Epoch 19 | Train Loss 0.2872 | Val Loss 0.4979 Acc 0.7391 Prec 0.7263 Rec 0.5872 F1 0.6494
+  Epoch 20 | Train Loss 0.2846 | Val Loss 0.5036 Acc 0.7356 Prec 0.7100 Rec 0.6043 F1 0.6529
+  Epoch 21 | Train Loss 0.2722 | Val Loss 0.5054 Acc 0.7391 Prec 0.6972 Rec 0.6468 F1 0.6711
+  Epoch 22 | Train Loss 0.2748 | Val Loss 0.5080 Acc 0.7496 Prec 0.7987 Rec 0.5234 F1 0.6324
+  Epoch 23 | Train Loss 0.2735 | Val Loss 0.5048 Acc 0.7285 Prec 0.6980 Rec 0.6000 F1 0.6453
+  Epoch 24 | Train Loss 0.2637 | Val Loss 0.5203 Acc 0.7268 Prec 0.6612 Rec 0.6894 F1 0.6750
+  Epoch 25 | Train Loss 0.2787 | Val Loss 0.5105 Acc 0.7320 Prec 0.6798 Rec 0.6596 F1 0.6695
+  Early stop at epoch 25 (best F1 0.6604 at epoch 13)
+  Fold 4 best-val F1  (no TTA): 0.6604
+  Fold 4 best-val F1 (with TTA): 0.6541
+  Fold 4 best threshold: 0.44 (val F1 0.7189 vs default-0.5 F1 0.6541)
+
+
+==================================================
+  Fold 5 / 5
+==================================================
+  [Fold 5] Loaded patch-pretrained backbone (180 tensors)
+  Epoch  1 | Train Loss 0.5104 | Val Loss 0.5778 Acc 0.7086 Prec 0.6136 Rec 0.7975 F1 0.6936
+  Epoch  2 | Train Loss 0.4819 | Val Loss 0.5702 Acc 0.7347 Prec 0.6604 Rec 0.7384 F1 0.6972
+  Epoch  3 | Train Loss 0.4611 | Val Loss 0.5280 Acc 0.7522 Prec 0.6667 Rec 0.8017 F1 0.7280
+  Epoch  4 | Train Loss 0.4598 | Val Loss 0.5139 Acc 0.7766 Prec 0.7057 Rec 0.7890 F1 0.7450
+  [Fold 5] Epoch 5: Unfreezing ['layer4']
+  [Warmup] Freshly-unfrozen LR = 2.00e-05 (step 1/2)
+  Epoch  5 | Train Loss 0.4537 | Val Loss 0.5021 Acc 0.7853 Prec 0.7969 Rec 0.6456 F1 0.7133
+  [Warmup] Freshly-unfrozen LR = 4.00e-05 (step 2/2)
+  Epoch  6 | Train Loss 0.4139 | Val Loss 0.4939 Acc 0.7679 Prec 0.8514 Rec 0.5316 F1 0.6545
+  Epoch  7 | Train Loss 0.3978 | Val Loss 0.4913 Acc 0.7853 Prec 0.7298 Rec 0.7637 F1 0.7464
+  Epoch  8 | Train Loss 0.3882 | Val Loss 0.4889 Acc 0.7801 Prec 0.7789 Rec 0.6540 F1 0.7110
+  --> saved best model
+  Epoch  9 | Train Loss 0.3869 | Val Loss 0.4610 Acc 0.7976 Prec 0.7895 Rec 0.6962 F1 0.7399
+  --> saved best model
+  [Fold 5] Epoch 10: Unfreezing ['layer3']
+  [Warmup] Freshly-unfrozen LR = 2.00e-05 (step 1/2)
+  Epoch 10 | Train Loss 0.3912 | Val Loss 0.4809 Acc 0.7993 Prec 0.7990 Rec 0.6878 F1 0.7392
+  [Warmup] Freshly-unfrozen LR = 4.00e-05 (step 2/2)
+  Epoch 11 | Train Loss 0.3845 | Val Loss 0.5088 Acc 0.7696 Prec 0.6792 Rec 0.8397 F1 0.7509
+  Epoch 12 | Train Loss 0.3594 | Val Loss 0.4852 Acc 0.7749 Prec 0.7143 Rec 0.7595 F1 0.7362
+  Epoch 13 | Train Loss 0.3496 | Val Loss 0.4532 Acc 0.8133 Prec 0.8009 Rec 0.7300 F1 0.7638
+  --> saved best model
+  Epoch 14 | Train Loss 0.3279 | Val Loss 0.4290 Acc 0.8133 Prec 0.7686 Rec 0.7848 F1 0.7766
+  --> saved best model
+  Epoch 15 | Train Loss 0.3323 | Val Loss 0.5000 Acc 0.7696 Prec 0.6513 Rec 0.9536 F1 0.7740
+  Epoch 16 | Train Loss 0.3276 | Val Loss 0.4317 Acc 0.8115 Prec 0.7611 Rec 0.7932 F1 0.7769
+  Epoch 17 | Train Loss 0.3196 | Val Loss 0.4218 Acc 0.8202 Prec 0.7617 Rec 0.8228 F1 0.7911
+  --> saved best model
+  Epoch 18 | Train Loss 0.3090 | Val Loss 0.4308 Acc 0.8150 Prec 0.7860 Rec 0.7595 F1 0.7725
+  Epoch 19 | Train Loss 0.2958 | Val Loss 0.4308 Acc 0.8150 Prec 0.7435 Rec 0.8439 F1 0.7905
+  Epoch 20 | Train Loss 0.2955 | Val Loss 0.4449 Acc 0.8010 Prec 0.7143 Rec 0.8650 F1 0.7824
+  Epoch 21 | Train Loss 0.2868 | Val Loss 0.4611 Acc 0.8010 Prec 0.6990 Rec 0.9114 F1 0.7912
+  Epoch 22 | Train Loss 0.2949 | Val Loss 0.4412 Acc 0.7993 Prec 0.7148 Rec 0.8565 F1 0.7793
+  Epoch 23 | Train Loss 0.2840 | Val Loss 0.4373 Acc 0.8010 Prec 0.7113 Rec 0.8734 F1 0.7841
+  Epoch 24 | Train Loss 0.2787 | Val Loss 0.4237 Acc 0.8220 Prec 0.7586 Rec 0.8354 F1 0.7952
+  Epoch 25 | Train Loss 0.3038 | Val Loss 0.4167 Acc 0.8045 Prec 0.7753 Rec 0.7426 F1 0.7586
+  --> saved best model
+  Epoch 26 | Train Loss 0.2972 | Val Loss 0.4215 Acc 0.7993 Prec 0.7133 Rec 0.8608 F1 0.7801
+  Epoch 27 | Train Loss 0.2798 | Val Loss 0.4055 Acc 0.7993 Prec 0.7328 Rec 0.8101 F1 0.7695
+  --> saved best model
+  Epoch 28 | Train Loss 0.2729 | Val Loss 0.4387 Acc 0.8045 Prec 0.7193 Rec 0.8650 F1 0.7854
+  Epoch 29 | Train Loss 0.2654 | Val Loss 0.4083 Acc 0.8185 Prec 0.8182 Rec 0.7215 F1 0.7668
+  Epoch 30 | Train Loss 0.2702 | Val Loss 0.4309 Acc 0.8080 Prec 0.7343 Rec 0.8397 F1 0.7835
+  Epoch 31 | Train Loss 0.2550 | Val Loss 0.4320 Acc 0.8045 Prec 0.7306 Rec 0.8354 F1 0.7795
+  Epoch 32 | Train Loss 0.2400 | Val Loss 0.4267 Acc 0.8045 Prec 0.7413 Rec 0.8101 F1 0.7742
+  Epoch 33 | Train Loss 0.2447 | Val Loss 0.4051 Acc 0.8133 Prec 0.7876 Rec 0.7511 F1 0.7689
+  --> saved best model
+  Epoch 34 | Train Loss 0.2332 | Val Loss 0.4108 Acc 0.8115 Prec 0.8342 Rec 0.6793 F1 0.7488
+  Epoch 35 | Train Loss 0.2303 | Val Loss 0.4210 Acc 0.7993 Prec 0.7421 Rec 0.7890 F1 0.7648
+  Epoch 36 | Train Loss 0.2217 | Val Loss 0.4403 Acc 0.8080 Prec 0.7309 Rec 0.8481 F1 0.7852
+  Epoch 37 | Train Loss 0.2186 | Val Loss 0.4106 Acc 0.8063 Prec 0.7669 Rec 0.7637 F1 0.7653
+  Epoch 38 | Train Loss 0.2274 | Val Loss 0.4091 Acc 0.7993 Prec 0.7500 Rec 0.7722 F1 0.7609
+  Epoch 39 | Train Loss 0.2136 | Val Loss 0.4069 Acc 0.8115 Prec 0.7892 Rec 0.7426 F1 0.7652
+  Epoch 40 | Train Loss 0.2350 | Val Loss 0.4467 Acc 0.8045 Prec 0.7778 Rec 0.7384 F1 0.7576
+  Epoch 41 | Train Loss 0.2336 | Val Loss 0.4213 Acc 0.8098 Prec 0.7623 Rec 0.7848 F1 0.7734
+  Epoch 42 | Train Loss 0.2232 | Val Loss 0.4272 Acc 0.8150 Prec 0.7453 Rec 0.8397 F1 0.7897
+  Epoch 43 | Train Loss 0.2226 | Val Loss 0.4271 Acc 0.8080 Prec 0.7657 Rec 0.7722 F1 0.7689
+  Epoch 44 | Train Loss 0.2085 | Val Loss 0.4171 Acc 0.8133 Prec 0.7876 Rec 0.7511 F1 0.7689
+  Epoch 45 | Train Loss 0.2103 | Val Loss 0.4184 Acc 0.8115 Prec 0.7892 Rec 0.7426 F1 0.7652
+  Early stop at epoch 45 (best F1 0.7689 at epoch 33)
+  Fold 5 best-val F1  (no TTA): 0.7689
+  Fold 5 best-val F1 (with TTA): 0.7983
+  Fold 5 best threshold: 0.49 (val F1 0.8008 vs default-0.5 F1 0.7983)
+
+
+==================================================
+  Final cross-validation results (ResNet-50 v2)
+==================================================
+  Val F1 no-TTA  (mean ± std): 0.7508 ± 0.0481
+  Val F1 TTA     (mean ± std): 0.7610 ± 0.0562
+  Per-fold thresholds: ['0.23', '0.47', '0.29', '0.44', '0.49']
+==================================================

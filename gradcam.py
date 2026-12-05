@@ -49,13 +49,15 @@ def _target_layer(model):
     return model.features[-1]           # torchvision EfficientNet-B0
 
 
-def compute_cam(model, image_tensor, class_idx):
+def compute_cam(model, image_tensor, class_idx, amp=False):
     """Compute the Grad-CAM map for a single model.
 
     Args:
         model: ResNetWithAttnPool or EfficientNet-B0 model.
         image_tensor: normalized (3, H, W) tensor from get_val_transforms().
         class_idx: class whose score is backpropagated (0 = Benign, 1 = Malignant).
+        amp: run the forward/backward pass in bfloat16 (for models trained
+             with --amp), matching the precision of the prediction.
 
     Returns:
         (H, W) float32 numpy array scaled to [0, 1].
@@ -68,13 +70,15 @@ def compute_cam(model, image_tensor, class_idx):
     )
     try:
         # enable_grad keeps this working when called inside torch.no_grad()
-        with torch.enable_grad():
+        with torch.enable_grad(), torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=amp):
             x = image_tensor.unsqueeze(0).to(device).clone().requires_grad_(True)
             logits = model(x)
             act = store["act"]
             grad = torch.autograd.grad(logits[0, class_idx], act)[0]
     finally:
         handle.remove()
+
+    act, grad = act.float(), grad.float()
 
     weights = grad.mean(dim=(2, 3), keepdim=True)             # per-channel importance
     cam = F.relu((weights * act).sum(dim=1, keepdim=True))    # (1, 1, h, w)
@@ -87,13 +91,13 @@ def compute_cam(model, image_tensor, class_idx):
     return cam / peak if peak > 0 else cam
 
 
-def compute_cam_ensemble(model_or_models, image_tensor, class_idx):
+def compute_cam_ensemble(model_or_models, image_tensor, class_idx, amp=False):
     """Compute the mean Grad-CAM over one model or a list of fold models.
 
     Returns an (H, W) float32 array scaled to [0, 1].
     """
     models = model_or_models if isinstance(model_or_models, list) else [model_or_models]
-    cam = np.mean([compute_cam(m, image_tensor, class_idx) for m in models], axis=0)
+    cam = np.mean([compute_cam(m, image_tensor, class_idx, amp) for m in models], axis=0)
     cam -= cam.min()
     peak = cam.max()
     return cam / peak if peak > 0 else cam
@@ -134,9 +138,9 @@ def to_data_uri(pil_image):
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
 
 
-def heatmap_overlay(model_or_models, image_tensor, original_image, class_idx):
+def heatmap_overlay(model_or_models, image_tensor, original_image, class_idx, amp=False):
     """Return the Grad-CAM overlay for a model (or fold ensemble) as a data URI."""
-    cam = compute_cam_ensemble(model_or_models, image_tensor, class_idx)
+    cam = compute_cam_ensemble(model_or_models, image_tensor, class_idx, amp)
     return to_data_uri(make_overlay(cam, original_image))
 
 
@@ -151,11 +155,10 @@ def predict_with_heatmaps(image, models):
     None and the verdicts are still returned.
 
     Each model gets its OWN input resolution (models[name][3], the image_hw
-    from selected_models.json) instead of one shared tensor: as of the
-    2026-09-28 checkpoints the ResNet ensemble trains on 512x288 while
-    EfficientNet stays at 224x224 (image_hw absent -> get_val_transforms
-    default). Computing the ResNet heatmap on the wrong resolution would
-    silently produce a mismatched map, the same failure mode the checkpoint
+    from selected_models.json) instead of one shared tensor, and its own
+    precision (models[name][4], the amp flag; bfloat16-trained models are
+    run in bfloat16). image_hw absent -> get_val_transforms default.
+    Computing the ResNet heatmap on the wrong resolution would silently produce a mismatched map, the same failure mode the checkpoint
     README warns about for predictions.
     """
     from DataSetAugmentation import get_val_transforms
@@ -165,12 +168,12 @@ def predict_with_heatmaps(image, models):
     result = predict(image, models)
 
     for name in ("resnet", "efficientnet"):
-        loaded_models, _weight, _threshold, image_hw = models[name]
+        loaded_models, _weight, _threshold, image_hw, amp = models[name]
         tensor = get_val_transforms(image_hw)(image)
         class_idx = 1 if result[name]["label"] == "Malignant" else 0
         try:
             result[name]["heatmap"] = heatmap_overlay(
-                loaded_models, tensor, image, class_idx
+                loaded_models, tensor, image, class_idx, amp
             )
         except Exception as exc:  # noqa: BLE001
             print(f"[gradcam] {name} heatmap failed: {exc!r}")

@@ -29,8 +29,11 @@ def load_model(model_name, checkpoint_path, device):
     elif model_name == "efficientnet":
         from EfficientNet import create_efficientnet
         model = create_efficientnet().to(device)
+    elif model_name == "convnext":
+        from ConvNeXt import ConvNeXtWithAttnPool
+        model = ConvNeXtWithAttnPool().to(device)
     else:
-        raise ValueError(f"Unknown model_name: {model_name!r}, expected 'resnet' or 'efficientnet'")
+        raise ValueError(f"Unknown model_name: {model_name!r}, expected 'resnet', 'efficientnet' or 'convnext'")
 
     try:
         state_dict = torch.load(checkpoint_path, map_location=device)
@@ -109,7 +112,7 @@ def main():
         description="Evaluate a ResNet or EfficientNet checkpoint (or ensemble of checkpoints) "
                     "on the held-out mammogram test set."
     )
-    parser.add_argument("--model", required=True, choices=["resnet", "efficientnet"])
+    parser.add_argument("--model", required=True, choices=["resnet", "efficientnet", "convnext"])
     parser.add_argument("--checkpoint", required=True, nargs="+")
     parser.add_argument("--tta", action="store_true")
     parser.add_argument("--threshold", type=float, default=0.5)
