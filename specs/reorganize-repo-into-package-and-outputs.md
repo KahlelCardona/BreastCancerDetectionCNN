@@ -25,10 +25,11 @@ The user explicitly chose this scope ("Folders + package") over a lower-risk "fo
 ## Progress
 
 - [x] (2026-12-05) Plan approved by the owner.
-- [ ] Milestone 0 (waiting on the owner): the owner commits the current uncommitted work; still uncommitted at 2026-12-05. Remaining: capture the baselines with the old layout.
-- [ ] Milestone 1: code moved into `bcd/` package, imports updated, all modules import and all CLIs print `--help`.
-- [ ] Milestone 2: outputs moved into `outputs/`, stale files deleted, hardcoded paths updated.
-- [ ] Milestone 3: web app and test-set re-scoring reproduce the baselines exactly; README updated; no stale references remain.
+- [x] (2026-12-05) Milestone 0: owner committed prior work (commit d780c3f "convnext"); baselines captured (web POST 200, 37688-byte page; ResNet patch-init test re-score n=704 auc=0.8546 f1=0.7150).
+- [x] (2026-12-05) Milestone 1: 16 modules + templates/ + static/ moved with git mv into bcd/; 30 import lines rewritten; Flask folders set; all modules import; all 7 CLIs print --help.
+- [x] (2026-12-05) Milestone 2: 25 checkpoint dirs, 13 plot dirs, training_logs/, eval_results/ and 25 non-empty logs moved into outputs/; 20 empty .err.log files, the .pid, app.log, __pycache__ and the Word lock file deleted; path strings and mkdir(parents=True) updated; selected_models.json repointed (10/10 paths exist).
+- [x] (2026-12-05) Milestone 3: WEB SAME and OOF SAME (byte-identical); default OOF filename unchanged; README structure and run sections rewritten; leftover-reference grep clean.
+- [ ] Remaining for the owner: review and commit (`git add -A` so git records the output-folder moves as renames).
 
 
 ## Surprises & Discoveries
@@ -39,6 +40,13 @@ The user explicitly chose this scope ("Folders + package") over a lower-risk "fo
 - Observation: Importing `DataSetAugmentation.py` creates the `checkpoints/` and `plots/` folders as a side effect (class-body code in `Config`). This behavior is preserved, just pointed at the new paths.
 
 - Observation: All saved model files are plain weight dictionaries (`torch.save(model.state_dict(), ...)`, and `PatchPretrain.py` saves a dict of tensors), so renaming or moving the Python modules does not affect loading any `.pth` file.
+
+- Observation: The step order in the first move script swept `app.log` into `outputs/logs/` before the delete step ran. It was then deleted from there, as approved. Final state matches the plan.
+  Evidence: `head -2 outputs/logs/app.log` showed the Flask banner; removed, leaving 25 logs.
+
+- Observation: Git's "LF will be replaced by CRLF" warnings are noise from `core.autocrlf=true`. Files were LF in HEAD and still are; sed did not change line endings.
+
+- Observation: Output folders moved with plain `mv` show in `git status` as deletions plus untracked `outputs/` until staged; `git add -A` lets git detect them as renames.
 
 - Observation: `validate.py` is not imported anywhere. It checks whether an uploaded image looks like a mammogram, so it is placed with the web-app code.
 
@@ -67,7 +75,7 @@ The user explicitly chose this scope ("Folders + package") over a lower-risk "fo
 
 ## Outcomes & Retrospective
 
-Not started.
+(2026-12-05) Completed as planned. The top level now holds only `app.py`, `README.md`, `requirements.txt`, `.gitignore`, `bcd/`, `outputs/`, `data/`, `docs/`, `specs/`. Behavior is unchanged: the web app returns a byte-identical page (verdicts, confidences and heatmaps) for the baseline image, and re-scoring the 704-image test set with the moved ResNet checkpoints produced a byte-identical CSV. Training was not re-run; its changes are path strings and `mkdir(parents=True)`, covered by the import and `--help` checks. Lesson: in move scripts, delete before sweeping by glob.
 
 
 ## Context and Orientation
@@ -198,6 +206,12 @@ Before Milestone 1 the user should run `git add -A && git commit -m "WIP before 
 ## Artifacts and Notes
 
 Baseline and after-change outputs are kept in the scratchpad (`web_before.txt`, `web_after.txt`, `resnet_test_before.csv`, `resnet_test_after.csv`) and their diff results are pasted here during implementation.
+
+    POST 200 len 37688 | css 200 8257
+    WEB SAME (full HTML incl. heatmaps, byte-identical)
+    [resnet test] n=704 auc=0.8546 acc=0.7656 prec=0.6832 rec=0.7500 f1=0.7150
+    OOF SAME (704 rows, byte-identical)
+    outputs/eval_results/oof/resnet_sam_grouped_1536x864_patchinit_5fold_test.csv exists; skipping (use --force to overwrite)
 
 
 ## Interfaces and Dependencies

@@ -12,12 +12,12 @@ from sklearn.utils.class_weight import compute_class_weight
 import numpy as np
 from pathlib import Path
 
-from DataSetAugmentation import (
+from bcd.data.dataset import (
     MammogramRawDataset, TransformDataset,
     get_light_train_transforms, get_val_transforms,
 )
-from evaluate import find_best_threshold
-import training_log
+from bcd.evaluation.evaluate import find_best_threshold
+from bcd.training import training_log
 
 # ------------------------------------------------------------------
 #  Configuration
@@ -31,8 +31,8 @@ class CFG:
     NUM_WORKERS     = 4
     DEVICE          = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     DATA_DIR        = Path("data/raw")
-    CHECKPOINT_DIR  = Path("checkpoints_resnet")
-    CHECKPOINT_DIR.mkdir(exist_ok=True)
+    CHECKPOINT_DIR  = Path("outputs/checkpoints/resnet")
+    CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Learning rates
     HEAD_LR   = 2e-4
@@ -243,7 +243,7 @@ class ResNetWithAttnPool(nn.Module):
 
 def build_model():
     if CFG.MODEL_NAME == "convnext_tiny":
-        from ConvNeXt import ConvNeXtWithAttnPool   # imported here: ConvNeXt.py imports this module
+        from bcd.models.convnext import ConvNeXtWithAttnPool   # imported here: convnext.py imports this module
         return ConvNeXtWithAttnPool().to(CFG.DEVICE)
     return ResNetWithAttnPool().to(CFG.DEVICE)
 
@@ -435,7 +435,7 @@ WARMUP_EPOCHS_AFTER_UNFREEZE = 2   # ramp freshly-unfrozen LR over this many epo
 
 
 def load_patch_backbone(model, patch_init_dir, fold):
-    """Start from this fold's patch-pretrained backbone (PatchPretrain.py)."""
+    """Start from this fold's patch-pretrained backbone (patch_pretrain.py)."""
     state = torch.load(Path(patch_init_dir) / f"fold{fold+1}_backbone.pth", map_location=CFG.DEVICE)
     missing, unexpected = model.load_state_dict(state, strict=False)
     missing_backbone = [k for k in missing if k.startswith("layer")]
@@ -570,7 +570,7 @@ def train_fold(fold, raw_dataset, train_idx, val_idx, all_labels, log_wb, log_pa
 def main(log_name="resnet", patch_init_dir=None):
     if torch.cuda.is_available():
         torch.backends.cudnn.benchmark = True
-    CFG.CHECKPOINT_DIR.mkdir(exist_ok=True)
+    CFG.CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
 
     raw_dataset = MammogramRawDataset(["mass_train", "calc_train"])
     labels      = [lbl for _, lbl in raw_dataset.samples]
@@ -607,10 +607,10 @@ def main(log_name="resnet", patch_init_dir=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description="Train ResNet-50 with 5-fold patient-grouped cross-validation. "
-                    "Writes to checkpoints_resnet_sam_grouped_5fold/ and "
-                    "training_logs/resnet_sam_grouped_5fold_training_log.xlsx; with a "
+                    "Writes to outputs/checkpoints/resnet_sam_grouped_5fold/ and "
+                    "outputs/training_logs/resnet_sam_grouped_5fold_training_log.xlsx; with a "
                     "non-default --image-hw, 'grouped' becomes 'grouped_<H>x<W>'. Never "
-                    "writes to checkpoints_resnet/."
+                    "writes to outputs/checkpoints/resnet/."
     )
     parser.add_argument(
         "--image-hw", type=int, nargs=2, default=[224, 224], metavar=("H", "W"),
@@ -635,7 +635,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--patch-init", default=None, metavar="DIR",
-        help="Start each fold from DIR/fold<k>_backbone.pth (PatchPretrain.py); "
+        help="Start each fold from DIR/fold<k>_backbone.pth (patch_pretrain.py); "
              "adds '_patchinit' to the output names."
     )
     parser.add_argument(
@@ -657,5 +657,5 @@ if __name__ == "__main__":
     if args.patch_init:
         marker += "_patchinit"
     prefix = "convnext" if args.arch == "convnext_tiny" else "resnet"
-    CFG.CHECKPOINT_DIR = Path(f"checkpoints_{prefix}_sam_{marker}_5fold")
+    CFG.CHECKPOINT_DIR = Path(f"outputs/checkpoints/{prefix}_sam_{marker}_5fold")
     main(log_name=f"{prefix}_sam_{marker}_5fold", patch_init_dir=args.patch_init)

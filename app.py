@@ -1,13 +1,13 @@
 from flask import Flask, render_template, request
 from PIL import Image
-from gradcam import predict_with_heatmaps 
+from bcd.webapp.gradcam import predict_with_heatmaps 
 import torch
 
-from inference import load_selected_models, predict
+from bcd.webapp.inference import load_selected_models, predict
 
 ALLOWED_EXTENSIONS = (".jpg", ".jpeg", ".png")
 
-app = Flask(__name__)
+app = Flask(__name__, template_folder="bcd/webapp/templates", static_folder="bcd/webapp/static")
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 models = load_selected_models(device)

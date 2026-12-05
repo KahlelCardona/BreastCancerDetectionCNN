@@ -9,8 +9,8 @@ from pathlib import Path
 #  Configuration
 # ─────────────────────────────────────────────
 PLOT_DIRS = {
-    "EfficientNet":  Path("plots_efficientnet"),
-    "ResNet":        Path("plots_resnet"),
+    "EfficientNet":  Path("outputs/plots/efficientnet"),
+    "ResNet":        Path("outputs/plots/resnet"),
 }
 
 METRIC_FILES = {

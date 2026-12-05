@@ -23,7 +23,7 @@ Notes:
     - Heatmaps use the plain forward pass, without flip TTA.
 
 Standalone check (untrained heads, no checkpoints required):
-    python gradcam.py path/to/image.jpg
+    py -m bcd.webapp.gradcam path/to/image.jpg
 """
 
 import base64
@@ -161,8 +161,8 @@ def predict_with_heatmaps(image, models):
     Computing the ResNet heatmap on the wrong resolution would silently produce a mismatched map, the same failure mode the checkpoint
     README warns about for predictions.
     """
-    from DataSetAugmentation import get_val_transforms
-    from inference import predict
+    from bcd.data.dataset import get_val_transforms
+    from bcd.webapp.inference import predict
 
     image = image.convert("RGB")
     result = predict(image, models)
@@ -182,17 +182,17 @@ def predict_with_heatmaps(image, models):
 
 
 # ------------------------------------------------------------------
-#  Standalone check: python gradcam.py path/to/image.jpg
+#  Standalone check: py -m bcd.webapp.gradcam path/to/image.jpg
 # ------------------------------------------------------------------
 if __name__ == "__main__":
     import sys
 
-    from DataSetAugmentation import get_val_transforms
-    from EfficientNet import create_efficientnet
-    from ResNet import ResNetWithAttnPool
+    from bcd.data.dataset import get_val_transforms
+    from bcd.models.efficientnet import create_efficientnet
+    from bcd.models.resnet import ResNetWithAttnPool
 
     if len(sys.argv) != 2:
-        sys.exit("usage: python gradcam.py path/to/image.jpg")
+        sys.exit("usage: py -m bcd.webapp.gradcam path/to/image.jpg")
 
     img = Image.open(sys.argv[1]).convert("RGB")
     tensor = get_val_transforms()(img)

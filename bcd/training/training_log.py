@@ -2,14 +2,14 @@ from pathlib import Path
 
 from openpyxl import Workbook
 
-LOG_DIR = Path("training_logs")
+LOG_DIR = Path("outputs/training_logs")
 
 EPOCH_HEADER = ["fold", "epoch", "train_loss", "val_loss", "val_acc", "val_precision", "val_recall", "val_f1"]
 FOLD_SUMMARY_HEADER = ["fold", "best_val_f1", "tta_f1", "best_threshold"]
 
 
 def create_workbook(model_name):
-    LOG_DIR.mkdir(exist_ok=True)
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
     path = LOG_DIR / f"{model_name}_training_log.xlsx"
 
     wb = Workbook()

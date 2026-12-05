@@ -15,11 +15,11 @@ from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.utils.class_weight import compute_class_weight
 from torch.utils.data import WeightedRandomSampler
 
-from DataSetAugmentation import MammogramRawDataset, TransformDataset, Config, get_light_train_transforms, get_val_transforms
-from losses import mixup_data, build_hybrid_criterion
-from evaluate import evaluate_model, find_best_threshold
-from optimizers import SAM
-import training_log
+from bcd.data.dataset import MammogramRawDataset, TransformDataset, Config, get_light_train_transforms, get_val_transforms
+from bcd.training.losses import mixup_data, build_hybrid_criterion
+from bcd.evaluation.evaluate import evaluate_model, find_best_threshold
+from bcd.training.optimizers import SAM
+from bcd.training import training_log
 
 class EfficientNetConfig:
     MODEL_NAME = "efficientnet"    # efficientnet_b0
@@ -31,15 +31,15 @@ class EfficientNetConfig:
     OLD_UNFREEZE_LR = 2e-5         # blocks unfrozen at an earlier schedule epoch
     WEIGHT_DECAY = 1e-5
     DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    CHECKPOINT_DIR = Path("checkpoints_efficientnet_sam_grouped_5fold")
-    PLOT_DIR = Path("plots_efficientnet_sam_grouped_5fold")
+    CHECKPOINT_DIR = Path("outputs/checkpoints/efficientnet_sam_grouped_5fold")
+    PLOT_DIR = Path("outputs/plots/efficientnet_sam_grouped_5fold")
     IMAGE_HW = (224, 224)          # (height, width) the images are resized to
     NUM_WORKERS = 8
     DATA_DIR = Path("data/raw")
     JPEG_DIR = DATA_DIR / "jpeg"
     CSV_DIR = DATA_DIR / "csv"
 
-    # Regularisation (mirrors ResNet.py's CFG, same dataset/problem)
+    # Regularisation (mirrors resnet.py's CFG, same dataset/problem)
     GRAD_CLIP_NORM      = 1.5
     LABEL_SMOOTHING     = 0.08
     FOCAL_GAMMA         = 1.5
@@ -225,7 +225,7 @@ def get_scheduler(optimizer, epoch_offset=0):
 
 # -------------------- K-Fold Cross-Validation for EfficientNet --------------------
 def load_patch_backbone(model, patch_init_dir, fold):
-    """Start from this fold's patch-pretrained backbone (PatchPretrain.py)."""
+    """Start from this fold's patch-pretrained backbone (patch_pretrain.py)."""
     state = torch.load(Path(patch_init_dir) / f"fold{fold+1}_backbone.pth",
                        map_location=EfficientNetConfig.DEVICE)
     missing, unexpected = model.load_state_dict(state, strict=False)
@@ -244,8 +244,8 @@ def train_efficientnet_kfold(n_folds=5, checkpoint_dir=None, plot_dir=None, log_
     if torch.cuda.is_available():
         torch.backends.cudnn.benchmark = True
         print("cuDNN benchmark enabled.")
-    checkpoint_dir.mkdir(exist_ok=True)
-    plot_dir.mkdir(exist_ok=True)
+    checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    plot_dir.mkdir(parents=True, exist_ok=True)
     print(f"Using device: {EfficientNetConfig.DEVICE}")
 
     raw_dataset = MammogramRawDataset(["mass_train", "calc_train"])
@@ -281,7 +281,7 @@ def train_efficientnet_kfold(n_folds=5, checkpoint_dir=None, plot_dir=None, log_
             if 'classifier' not in name:
                 param.requires_grad = False
 
-        # Class-weighted hybrid CE + Focal loss (mirrors ResNet.py)
+        # Class-weighted hybrid CE + Focal loss (mirrors resnet.py)
         train_labels = np.array(labels)[train_idx]
         class_weights = compute_class_weight('balanced', classes=np.array([0,1]), y=train_labels)
         class_weights = torch.tensor(class_weights, dtype=torch.float).to(EfficientNetConfig.DEVICE)
@@ -435,12 +435,12 @@ if __name__ == "__main__":
     parser.add_argument(
         "--folds", type=int, default=None,
         help="Number of patient-grouped cross-validation folds. Omit to run 5 folds. "
-             "Writes to checkpoints_efficientnet_sam_grouped_<N>fold/, "
-             "plots_efficientnet_sam_grouped_<N>fold/ and "
-             "training_logs/efficientnet_sam_grouped_<N>fold_training_log.xlsx. With a "
+             "Writes to outputs/checkpoints/efficientnet_sam_grouped_<N>fold/, "
+             "outputs/plots/efficientnet_sam_grouped_<N>fold/ and "
+             "outputs/training_logs/efficientnet_sam_grouped_<N>fold_training_log.xlsx. With a "
              "non-default --image-hw, 'grouped' becomes 'grouped_<H>x<W>'. No form "
              "overwrites the pre-existing directories or the live app's "
-             "checkpoints_efficientnet/."
+             "outputs/checkpoints/efficientnet/."
     )
     parser.add_argument(
         "--image-hw", type=int, nargs=2, default=[224, 224], metavar=("H", "W"),
@@ -465,7 +465,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--patch-init", default=None, metavar="DIR",
-        help="Start each fold from DIR/fold<k>_backbone.pth (PatchPretrain.py); "
+        help="Start each fold from DIR/fold<k>_backbone.pth (patch_pretrain.py); "
              "adds '_patchinit' to the output names."
     )
     args = parser.parse_args()
@@ -484,8 +484,8 @@ if __name__ == "__main__":
         marker += "_patchinit"
     train_efficientnet_kfold(
         n_folds=folds,
-        checkpoint_dir=Path(f"checkpoints_efficientnet_sam_{marker}_{folds}fold"),
-        plot_dir=Path(f"plots_efficientnet_sam_{marker}_{folds}fold"),
+        checkpoint_dir=Path(f"outputs/checkpoints/efficientnet_sam_{marker}_{folds}fold"),
+        plot_dir=Path(f"outputs/plots/efficientnet_sam_{marker}_{folds}fold"),
         log_name=f"efficientnet_sam_{marker}_{folds}fold",
         patch_init_dir=args.patch_init,
     )

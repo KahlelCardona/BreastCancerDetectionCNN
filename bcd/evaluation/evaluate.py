@@ -9,7 +9,7 @@ import torchvision.transforms.functional as TF
 from torch.utils.data import DataLoader
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score
 
-from DataSetAugmentation import MammogramRawDataset, TransformDataset, get_val_transforms
+from bcd.data.dataset import MammogramRawDataset, TransformDataset, get_val_transforms
 
 
 def build_test_dataset(size=None):
@@ -24,13 +24,13 @@ def build_test_dataset(size=None):
 def load_model(model_name, checkpoint_path, device):
     checkpoint_path = Path(checkpoint_path)
     if model_name == "resnet":
-        from ResNet import ResNetWithAttnPool
+        from bcd.models.resnet import ResNetWithAttnPool
         model = ResNetWithAttnPool().to(device)
     elif model_name == "efficientnet":
-        from EfficientNet import create_efficientnet
+        from bcd.models.efficientnet import create_efficientnet
         model = create_efficientnet().to(device)
     elif model_name == "convnext":
-        from ConvNeXt import ConvNeXtWithAttnPool
+        from bcd.models.convnext import ConvNeXtWithAttnPool
         model = ConvNeXtWithAttnPool().to(device)
     else:
         raise ValueError(f"Unknown model_name: {model_name!r}, expected 'resnet', 'efficientnet' or 'convnext'")
@@ -141,9 +141,9 @@ def main():
             checkpoint_paths[0].stem if len(checkpoint_paths) == 1
             else f"ensemble{len(checkpoint_paths)}fold"
         )
-        out_path = Path("eval_results") / f"{args.model}_{stem}_test_metrics.json"
+        out_path = Path("outputs/eval_results") / f"{args.model}_{stem}_test_metrics.json"
 
-    out_path.parent.mkdir(exist_ok=True)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "model": args.model,
         "checkpoints": [str(c) for c in checkpoint_paths],

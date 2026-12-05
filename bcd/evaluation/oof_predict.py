@@ -1,13 +1,13 @@
 """Write per-row malignant probabilities for a 5-fold run, out-of-fold or on the test set.
 
 --split oof: every training row is scored by the one fold model that did not train on it,
-using the same patient-grouped split as ResNet.py / EfficientNet.py
+using the same patient-grouped split as resnet.py / efficientnet.py
 (StratifiedGroupKFold(5, shuffle=True, random_state=42) on labels, grouped by patient_id).
 --split test: every test row is scored by the average of the five fold models, exactly as
 evaluate.py measures an ensemble.
 
 Output CSV columns: row,patient_id,side,view,kind,abnormality_id,image_uid,label,fold,prob.
-Default output: eval_results/oof/<run dir without 'checkpoints_'>_<split>.csv. Existing
+Default output: outputs/eval_results/oof/<run dir name>_<split>.csv. Existing
 outputs are skipped unless --force is given.
 """
 import argparse
@@ -20,8 +20,8 @@ from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_sc
 from sklearn.model_selection import StratifiedGroupKFold
 from torch.utils.data import DataLoader, Subset
 
-from DataSetAugmentation import MammogramRawDataset, TransformDataset, get_val_transforms
-from evaluate import _collect_probs_and_labels, load_model
+from bcd.data.dataset import MammogramRawDataset, TransformDataset, get_val_transforms
+from bcd.evaluation.evaluate import _collect_probs_and_labels, load_model
 
 CSV_TYPES = {"oof": ["mass_train", "calc_train"], "test": ["mass_test", "calc_test"]}
 
@@ -74,7 +74,7 @@ def main():
 
     run_dir = Path(args.run_dir)
     out = Path(args.out) if args.out else (
-        Path("eval_results/oof") / f"{run_dir.name.removeprefix('checkpoints_')}_{args.split}.csv")
+        Path("outputs/eval_results/oof") / f"{run_dir.name}_{args.split}.csv")
     if out.exists() and not args.force:
         print(f"{out} exists; skipping (use --force to overwrite)")
         return

@@ -1,13 +1,13 @@
-"""ConvNeXt-Tiny laid out like ResNet.py's ResNetWithAttnPool, so ResNet.py's training code can train it.
+"""ConvNeXt-Tiny laid out like resnet.py's ResNetWithAttnPool, so resnet.py's training code can train it.
 
 Attributes layer0 (stem) to layer4 (the four stages, each with the downsampling layer in front of
-it; layer4 also ends with the pretrained final LayerNorm), then attn_pool and fc as in ResNet.py.
-Train with: py ResNet.py --arch convnext_tiny ...
+it; layer4 also ends with the pretrained final LayerNorm), then attn_pool and fc as in resnet.py.
+Train with: py -m bcd.models.resnet --arch convnext_tiny ...
 """
 import torch.nn as nn
 from torchvision import models
 
-from ResNet import AttentionPool
+from bcd.models.resnet import AttentionPool
 
 
 class ConvNeXtWithAttnPool(nn.Module):

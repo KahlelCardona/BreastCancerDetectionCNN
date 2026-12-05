@@ -19,10 +19,10 @@ class Config:
     LEARNING_RATE = 1e-4
     WEIGHT_DECAY = 1e-5           # added to reduce overfitting
     DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    CHECKPOINT_DIR = Path("checkpoints")
-    CHECKPOINT_DIR.mkdir(exist_ok=True)
-    PLOT_DIR = Path("plots")
-    PLOT_DIR.mkdir(exist_ok=True)
+    CHECKPOINT_DIR = Path("outputs/checkpoints/default")
+    CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
+    PLOT_DIR = Path("outputs/plots/default")
+    PLOT_DIR.mkdir(parents=True, exist_ok=True)
 
 def _count_distinct_grayscale_values(image_path):
     """Distinguishes a real cropped diagnostic patch (200+ distinct grayscale

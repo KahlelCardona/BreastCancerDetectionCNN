@@ -1,11 +1,11 @@
 """Pretrain a model's backbone on lesion/normal-tissue patches, once per cross-validation fold.
 
 Reads data/patches_{H}x{W}/index.csv (written by make_patches.py). For each of the 5
-patient-grouped folds used by ResNet.py and EfficientNet.py, trains on the patches of that
+patient-grouped folds used by resnet.py and efficientnet.py, trains on the patches of that
 fold's training patients only (so whole-image validation stays unseen) and measures on its
 validation patients' patches. Three classes: 0 normal tissue, 1 benign lesion, 2 malignant
 lesion. Saves only the backbone weights, under the parameter names the whole-image model
-uses, to checkpoints_patch_{model}_{H}x{W}/fold{k}_backbone.pth. Folds already saved are skipped.
+uses, to outputs/checkpoints/patch_{model}_{H}x{W}/fold{k}_backbone.pth. Folds already saved are skipped.
 """
 import argparse
 import contextlib
@@ -23,7 +23,7 @@ from sklearn.utils.class_weight import compute_class_weight
 from torch.utils.data import DataLoader, Dataset
 from torchvision import transforms
 
-from DataSetAugmentation import MammogramRawDataset
+from bcd.data.dataset import MammogramRawDataset
 
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 EPOCHS = 12
@@ -53,15 +53,15 @@ class PatchDataset(Dataset):
 def build_model(name):
     """The whole-image model with a 3-class head and every parameter trainable."""
     if name == "resnet":
-        from ResNet import ResNetWithAttnPool
+        from bcd.models.resnet import ResNetWithAttnPool
         model = ResNetWithAttnPool()
         model.fc = nn.Linear(2048, 3)
     elif name == "convnext":
-        from ConvNeXt import ConvNeXtWithAttnPool
+        from bcd.models.convnext import ConvNeXtWithAttnPool
         model = ConvNeXtWithAttnPool()
         model.fc = nn.Linear(768, 3)
     else:
-        from EfficientNet import create_efficientnet
+        from bcd.models.efficientnet import create_efficientnet
         model = create_efficientnet()
         model.classifier = nn.Sequential(nn.Dropout(p=0.3), nn.Linear(1280, 3))
     for p in model.parameters():
@@ -106,8 +106,8 @@ def main():
     args = parser.parse_args()
     H, W = args.image_hw
     patches = pd.read_csv(f"data/patches_{H}x{W}/index.csv")
-    out_dir = Path(f"checkpoints_patch_{args.model}_{H}x{W}")
-    out_dir.mkdir(exist_ok=True)
+    out_dir = Path(f"outputs/checkpoints/patch_{args.model}_{H}x{W}")
+    out_dir.mkdir(parents=True, exist_ok=True)
 
     # Rebuild the exact whole-image folds (same dataset, same splitter and seed).
     with contextlib.redirect_stdout(io.StringIO()):

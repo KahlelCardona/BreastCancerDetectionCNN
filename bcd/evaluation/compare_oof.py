@@ -1,6 +1,6 @@
 """Compare a base model with an equal-weight average of models, from oof_predict.py probability files.
 
-    py compare_oof.py --split oof --base R_oof.csv --blend R_oof.csv C_oof.csv
+    py -m bcd.evaluation.compare_oof --split oof --base R_oof.csv --blend R_oof.csv C_oof.csv
 
 Prints, for the base, each blend member and the blend: ROC-AUC, hard-benign AUC (MALIGNANT rows
 against BENIGN rows, the benign lesions that needed a callback), and F1, precision and recall at

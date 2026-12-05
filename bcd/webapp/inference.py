@@ -5,10 +5,10 @@ import torch
 import torch.nn.functional as F
 import torchvision.transforms.functional as TF
 
-from DataSetAugmentation import get_val_transforms
-from evaluate import load_model
+from bcd.data.dataset import get_val_transforms
+from bcd.evaluation.evaluate import load_model
 
-SELECTED_MODELS_PATH = Path("eval_results/selected_models.json")
+SELECTED_MODELS_PATH = Path("outputs/eval_results/selected_models.json")
 
 
 def load_selected_models(device):

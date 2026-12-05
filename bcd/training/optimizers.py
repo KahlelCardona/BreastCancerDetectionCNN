@@ -1,6 +1,6 @@
 """SAM (Sharpness-Aware Minimisation) optimizer wrapper.
 
-Copied verbatim from ResNet.py, which retains its own copy.
+Copied verbatim from resnet.py, which retains its own copy.
 """
 import torch
 

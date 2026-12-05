@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from DataSetAugmentation import _count_distinct_grayscale_values
+from bcd.data.dataset import _count_distinct_grayscale_values
 
 CSV_DIR = Path("data/raw/csv")
 JPEG_DIR = Path("data/raw/jpeg")
